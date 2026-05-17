@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 网上衣橱</title>
+    <base href="/chapter03/">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <style>
+        .personal-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .personal-header {
+            padding: 30px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .personal-header h1 {
+            margin: 0;
+            color: #333;
+            font-size: 28px;
+        }
+
+        .personal-form {
+            padding: 40px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            width: 120px;
+            text-align: right;
+            padding-right: 16px;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .form-label .required {
+            color: #ff4d4f;
+            margin-right: 4px;
+        }
+
+        .form-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #40a9ff;
+        }
+
+        .form-input[readonly] {
+            background-color: #f5f5f5;
+            cursor: not-allowed;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 32px;
+            padding-right: 40px;
+        }
+
+        .update-button {
+            padding: 10px 24px;
+            background-color: #4682B4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .update-button:hover {
+            background-color: #4682B4;
+        }
+    </style>
+</head>
+<body>
+<!-- 导航栏部分 -->
+<nav class="navbar">
+    <div class="navbar-brand">网上衣橱</div>
+    <div class="navbar-visit-count">访问量: <span id="visitCount">0</span></div>
+   <!--<div class="navbar-visit-count">访问量: <span id="visitCount">0</span></div>-->
+    <ul>
+        <li><a href="#">首页</a></li>
+        <li><a href="#">服装风格</a></li>
+        <li><a href="#">服装类型</a></li>
+        <li><a href="#">购物车</a></li>
+        <li><a href="/chapter03/personal">个人中心</a></li>
+        <li><a href="#">后台管理</a></li>
+    </ul>
+    <div class="right-section">
+        <span class="profile-icon">👤</span>
+        <a href="/chapter03/logout">退出登录</a>
+    </div>
+</nav>
+
+<!-- 个人信息部分 -->
+<div class="personal-container">
+    <div class="personal-header">
+        <h1>个人信息</h1>
+    </div>
+    <div class="personal-form">
+        <div class="form-row">
+            <label class="form-label">
+                <span class="required">*</span>姓名:
+            </label>
+            <input type="text" id="username" class="form-input" readonly>
+        </div>
+        <div class="form-row">
+            <label class="form-label">
+                <span class="required">*</span>原始密码:
+            </label>
+            <input type="password" class="form-input" placeholder="请输入原始密码">
+        </div>
+
+        <div class="form-row">
+            <label class="form-label">
+                <span class="required">*</span>新密码:
+            </label>
+            <input type="password" class="form-input" placeholder="请输入新密码">
+        </div>
+        <div class="form-row">
+            <label class="form-label">
+                <span class="required">*</span>性别:
+            </label>
+            <input type="text" id="gender" class="form-input" readonly>
+        </div>
+
+        <div class="form-row">
+            <label class="form-label">
+                <span class="required">*</span>风格:
+            </label>
+            <input type="text" id="style" class="form-input" readonly>
+        </div>
+
+        <div class="form-row">
+            <label class="form-label">
+                <span class="required">*</span>手机号:
+            </label>
+            <input type="tel" id="phone" class="form-input" readonly>
+        </div>
+
+        <div class="form-row">
+            <label class="form-label">
+                <span class="required">*</span>地址:
+            </label>
+            <input type="text" id="address" class="form-input" readonly>
+        </div>
+
+        <div class="form-actions">
+            <button class="update-button">更新</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- 页脚部分 -->
+<footer class="footer">
+    <p><a href="https://www.itcast.cn/" target="_blank" style="color: white; text-decoration: none;">联系我们</a></p>
+</footer>
+
+<script src="common.js"></script>
+<script>
+    // 页面加载时获取用户信息
+    window.onload = function() {
+        fetch('/chapter03/getUserInfo')
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert('当前未登录，请先登录');
+                    window.location.href = '/chapter03/html/login.html';
+                } else {
+                    // 填充用户信息
+                    document.getElementById('username').value = data.username;
+                    document.getElementById('gender').value = data.gender;
+                    document.getElementById('style').value = data.style;
+                    document.getElementById('phone').value = data.phone;
+                    document.getElementById('address').value = data.address;
+                }
+            })
+            .catch(error => {
+                console.error('获取用户信息失败:', error);
+                alert('获取用户信息失败');
+            });
+    };
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户登录 - 网上衣橱</title>
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/register.css">
+    <link rel="stylesheet" href="../css/footer.css">
+</head>
+<body>
+<!-- 导航栏部分 -->
+<nav class="navbar">
+    <div class="navbar-brand">网上衣橱</div>
+    <div class="navbar-visit-count">访问量: <span id="visitCount">0</span></div>
+    <ul>
+        <li><a href="#">首页</a></li>
+        <li><a href="#">服装风格</a></li>
+        <li><a href="#">服装类型</a></li>
+        <li><a href="#">购物车</a></li>
+        <li><a href="/chapter03/personal">个人中心</a></li>
+        <li><a href="#">后台管理</a></li>
+    </ul>
+    <div class="right-section">
+        <span class="profile-icon">👤</span>
+        <a href="/chapter03/html/register.html">注册</a>
+    </div>
+</nav>
+
+<!-- 登录表单部分 -->
+<div class="register-container">
+    <h1>用户登录</h1>
+    <form id="loginForm">
+        <table>
+            <tr>
+                <td><label for="username">用户名：</label></td>
+                <td><input type="text" id="username" name="username" class="text" placeholder="请输入用户名"></td>
+            </tr>
+            <tr>
+                <td><label for="password">密码：</label></td>
+                <td><input type="password" id="password" name="password" class="text" placeholder="请输入密码"></td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <button type="button" class="button" onclick="validateLoginForm()">登录</button>
+                    <button type="reset" class="button">重置</button>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <a href="/chapter03/html/register.html" style="color: #4682B4; text-decoration: none;">去注册</a>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+
+<!-- 页脚部分 -->
+<footer class="footer">
+    <p><a href="https://www.itcast.cn/" target="_blank" style="color: white; text-decoration: none;">联系我们</a></p>
+</footer>
+
+<!-- 引入外部JavaScript文件 -->
+<script src="../js/common.js"></script>
+<script src="../js/login.js"></script>
+</body>
+</html>
