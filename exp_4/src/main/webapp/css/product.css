@@ -48,3 +48,11 @@
     color: #666;
     line-height: 1.6;
 }
+
+.product-price {
+    color: #e74c3c;
+    font-size: 18px;
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}

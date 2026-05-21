@@ -1,0 +1,9 @@
+编号	名称	描述	价格	商品图路径
+1	棒球帽	时尚百搭，遮阳防晒	59	images/bqm.png
+2	衬衫	商务休闲，舒适透气	199	images/cs.png
+3	连衣裙	优雅气质，约会首选	299	images/lyq.jpg
+4	墨镜	潮流时尚，防晒护眼	149	images/mj.png
+5	皮鞋	精致工艺，商务必备	399	images/px.jpg
+6	T恤	简约舒适，日常百搭	89	images/tx.png
+7	羽绒服	保暖舒适，冬季优选	599	images/ydx.jpg
+8	遮阳帽	轻便折叠，出行必备	79	images/zym.png

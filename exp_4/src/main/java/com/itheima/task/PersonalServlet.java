@@ -14,26 +14,21 @@ import java.io.PrintWriter;
 public class PersonalServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        // 设置响应编码
-        resp.setContentType("text/html;charset=UTF-8");
-        
         // 获取session
         HttpSession session = req.getSession(false);
-        
-        // 获取输出流
-        PrintWriter out = resp.getWriter();
         
         // 检查用户是否登录
         if (session == null || session.getAttribute("currentUser") == null) {
             // 未登录，弹出提示并跳转到登录页面
+            resp.setContentType("text/html;charset=UTF-8");
+            PrintWriter out = resp.getWriter();
             out.println("<script>alert('当前未登录，请先登录'); window.location.href='/chapter03/html/login.html';</script>");
+            out.flush();
+            out.close();
         } else {
             // 已登录，转发到personal.html页面
             req.getRequestDispatcher("/html/personal.html").forward(req, resp);
         }
-        
-        out.flush();
-        out.close();
     }
 
     @Override

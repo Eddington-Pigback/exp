@@ -2,9 +2,10 @@
 <head>
     <meta charset="UTF-8">
     <title>网上衣橱</title>
-    <link rel="stylesheet" href="../css/navbar.css">
-    <link rel="stylesheet" href="../css/footer.css">
-    <link rel="stylesheet" href="../css/product.css">
+    <base href="/chapter03/">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/product.css">
 </head>
 <body>
 <nav class="navbar">
@@ -28,37 +29,6 @@
     <div class="products-section">
         <h2>热门商品</h2>
         <div class="products-grid">
-            <div class="product-card">
-                <img src="../images/bqm.png" alt="棒球帽" class="product-image">
-                <div class="product-info">
-                    <h3>棒球帽</h3>
-                    <p>时尚百搭，遮阳防晒</p>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <img src="../images/cs.png" alt="衬衫" class="product-image">
-                <div class="product-info">
-                    <h3>衬衫</h3>
-                    <p>商务休闲，舒适透气</p>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <img src="../images/tx.png" alt="T 恤" class="product-image">
-                <div class="product-info">
-                    <h3>T 恤</h3>
-                    <p>简约舒适，日常百搭</p>
-                </div>
-            </div>
-
-            <div class="product-card">
-                <img src="../images/zym.png" alt="遮阳帽" class="product-image">
-                <div class="product-info">
-                    <h3>遮阳帽</h3>
-                    <p>轻便折叠，出行必备</p>
-                </div>
-            </div>
         </div>
     </div>
 </div>
@@ -67,7 +37,34 @@
     <p><a href="https://www.itcast.cn/" target="_blank" style="color: white; text-decoration: none;">联系我们</a></p>
 </footer>
 
+<!-- 引入 axios -->
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
 <!-- 引入外部JavaScript文件 -->
-<script src="../js/common.js"></script>
+<script src="js/common.js"></script>
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        axios.get('/chapter03/products')
+            .then(function(response) {
+                const products = response.data;
+                const grid = document.querySelector('.products-grid');
+                grid.innerHTML = '';
+                products.forEach(function(product) {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML =
+                        '<img src="' + product.image + '" alt="' + product.name + '" class="product-image">' +
+                        '<div class="product-info">' +
+                        '    <h3>' + product.name + '</h3>' +
+                        '    <p>' + product.description + '</p>' +
+                        '    <span class="product-price">¥' + product.price + '</span>' +
+                        '</div>';
+                    grid.appendChild(card);
+                });
+            })
+            .catch(function(error) {
+                console.error('商品数据加载失败:', error);
+            });
+    });
+</script>
 </body>
 </html>

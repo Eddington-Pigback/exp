@@ -1,0 +1,70 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>网上衣橱</title>
+    <base href="/chapter03/">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="navbar-brand">网上衣橱</div>
+    <div class="navbar-visit-count">访问量: <span id="visitCount">0</span></div>
+    <ul>
+        <li><a href="#">首页</a></li>
+        <li><a href="#">服装风格</a></li>
+        <li><a href="#">服装类型</a></li>
+        <li><a href="#">购物车</a></li>
+        <li><a href="/chapter03/personal">个人中心</a></li>
+        <li><a href="#">后台管理</a></li>
+    </ul>
+    <div class="right-section">
+        <span class="profile-icon">👤</span>
+        <a href="/chapter03/logout">退出登录</a>
+    </div>
+</nav>
+
+<div class="home-container">
+    <div class="products-section">
+        <h2>热门商品</h2>
+        <div class="products-grid">
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p><a href="https://www.itcast.cn/" target="_blank" style="color: white; text-decoration: none;">联系我们</a></p>
+</footer>
+
+<!-- 引入 axios -->
+<script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<!-- 引入外部JavaScript文件 -->
+<script src="js/common.js"></script>
+<script>
+    window.addEventListener('DOMContentLoaded', function() {
+        axios.get('/chapter03/products')
+            .then(function(response) {
+                const products = response.data;
+                const grid = document.querySelector('.products-grid');
+                grid.innerHTML = '';
+                products.forEach(function(product) {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML =
+                        '<img src="' + product.image + '" alt="' + product.name + '" class="product-image">' +
+                        '<div class="product-info">' +
+                        '    <h3>' + product.name + '</h3>' +
+                        '    <p>' + product.description + '</p>' +
+                        '    <span class="product-price">¥' + product.price + '</span>' +
+                        '</div>';
+                    grid.appendChild(card);
+                });
+            })
+            .catch(function(error) {
+                console.error('商品数据加载失败:', error);
+            });
+    });
+</script>
+</body>
+</html>
