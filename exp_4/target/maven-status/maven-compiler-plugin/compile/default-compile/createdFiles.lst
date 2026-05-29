@@ -1,0 +1,12 @@
+com\itheima\task\PersonalServlet.class
+com\itheima\task\UserLoginListener.class
+com\itheima\task\User.class
+com\itheima\task\LoginServlet.class
+com\itheima\utils\DBUtil.class
+com\itheima\task\RegisterServlet.class
+com\itheima\task\ProductServlet.class
+com\itheima\model\Product.class
+com\itheima\task\VisitCountServlet.class
+com\itheima\dao\ProductDao.class
+com\itheima\task\GetUserInfoServlet.class
+com\itheima\task\LogoutServlet.class

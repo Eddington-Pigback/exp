@@ -1,0 +1,104 @@
+exp_4 项目结构说明
+==================
+
+项目根目录: d:/Java_code/exp_4/
+
+一、配置文件
+------------
+pom.xml                          - Maven构建配置，包含依赖管理
+
+二、SQL脚本
+-----------
+sql/
+  └── product.sql                - 商品表创建脚本及初始数据
+
+三、源代码 (src/main/)
+----------------------
+
+1. Java代码 (java/com/itheima/)
+   ├── dao/                      - 数据访问层
+   │     └── ProductDao.java     - 商品数据访问类
+   │
+   ├── filter/                   - 过滤器（空目录）
+   │
+   ├── model/                    - 实体类
+   │     └── Product.java        - 商品实体类
+   │
+   ├── servlet/                  - Servlet（空目录）
+   │
+   ├── task/                     - 业务处理Servlet
+   │     ├── GetUserInfoServlet.java
+   │     ├── LoginServlet.java   - 登录处理
+   │     ├── LogoutServlet.java  - 退出登录
+   │     ├── PersonalServlet.java - 个人中心
+   │     ├── ProductServlet.java - 商品列表接口
+   │     ├── RegisterServlet.java - 注册处理
+   │     ├── User.java           - 用户实体类
+   │     ├── UserLoginListener.java - 登录监听器
+   │     └── VisitCountServlet.java - 访问量统计
+   │
+   └── utils/                    - 工具类
+         └── DBUtil.java         - 数据库连接工具
+
+2. 配置文件 (resources/)
+   └── db.properties             - 数据库连接配置
+
+3. Web资源 (webapp/)
+   ├── css/                      - 样式文件
+   │     ├── footer.css
+   │     ├── navbar.css
+   │     ├── product.css
+   │     └── register.css
+   │
+   ├── html/                     - HTML页面
+   │     ├── login.html          - 登录页
+   │     ├── personal.html       - 个人中心页
+   │     ├── product.html        - 商品展示页
+   │     └── register.html       - 注册页
+   │
+   ├── images/                   - 商品图片
+   │     ├── bqm.png             - 棒球帽
+   │     ├── cs.png              - 衬衫
+   │     ├── lyq.jpg             - 连衣裙
+   │     ├── mj.png              - 墨镜
+   │     ├── px.jpg              - 皮鞋
+   │     ├── tx.png              - T恤
+   │     ├── ydx.jpg             - 羽绒服
+   │     └── zym.png             - 遮阳帽
+   │
+   ├── js/                       - JavaScript文件
+   │     ├── common.js           - 公共脚本（访问量统计）
+   │     ├── login.js            - 登录页脚本
+   │     └── register.js         - 注册页脚本
+   │
+   ├── jsp/                      - JSP页面（空目录）
+   │
+   ├── WEB-INF/
+   │     └── web.xml             - Web应用配置
+   │
+   ├── index.jsp                 - 首页
+   └── test.jsp                  - 测试页面
+
+四、技术栈
+----------
+- 后端: Java 17, Jakarta Servlet 6.0
+- 前端: HTML5, CSS3, JavaScript, Axios
+- 数据库: MySQL 8.0
+- 构建工具: Maven
+- JSON处理: Jackson 2.15.2
+
+五、数据库配置
+--------------
+数据库名: wardrobe_db
+用户名: root
+密码: (空)
+端口: 3308
+
+六、关键接口
+------------
+- POST   /login          - 用户登录
+- POST   /register       - 用户注册
+- GET    /logout         - 退出登录
+- GET    /products       - 获取商品列表
+- GET    /personal       - 个人中心
+- GET    /visitCount     - 获取访问量

@@ -43,11 +43,18 @@
 <script src="js/common.js"></script>
 <script>
     window.addEventListener('DOMContentLoaded', function() {
+        console.log('开始加载商品数据...');
         axios.get('/chapter03/products')
             .then(function(response) {
+                console.log('收到响应:', response);
                 const products = response.data;
+                console.log('商品数据:', products);
                 const grid = document.querySelector('.products-grid');
                 grid.innerHTML = '';
+                if (!products || products.length === 0) {
+                    grid.innerHTML = '<p style="color: orange; text-align: center;">暂无商品数据</p>';
+                    return;
+                }
                 products.forEach(function(product) {
                     const card = document.createElement('div');
                     card.className = 'product-card';
@@ -63,6 +70,8 @@
             })
             .catch(function(error) {
                 console.error('商品数据加载失败:', error);
+                const grid = document.querySelector('.products-grid');
+                grid.innerHTML = '<p style="color: red; text-align: center;">商品数据加载失败: ' + (error.message || '未知错误') + '</p>';
             });
     });
 </script>
